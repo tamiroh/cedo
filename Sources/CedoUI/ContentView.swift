@@ -12,6 +12,7 @@ struct ContentView: View {
 
     private static let headerHeight: CGFloat = 24
     private static let sidebarWidth: CGFloat = 260
+    private static let panelSnapDistance: CGFloat = 10
 
     var body: some View {
         HStack(spacing: 0) {
@@ -228,7 +229,9 @@ struct ContentView: View {
                             .onChanged { value in
                                 let start = dragStartWidth ?? workspace.ui.panelWidth
                                 dragStartWidth = start
-                                workspace.ui.panelWidth = min(max(start - value.translation.width, 240), 900)
+                                let width = min(max(start - value.translation.width, 240), 900)
+                                let snaps = abs(width - Self.sidebarWidth) <= Self.panelSnapDistance
+                                workspace.ui.panelWidth = snaps ? Self.sidebarWidth : width
                             }
                             .onEnded { _ in dragStartWidth = nil }
                     )
